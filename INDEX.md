@@ -1,0 +1,13 @@
+# 연구 자료 안내
+
+[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+
+| 단계 | 문서와 실행 자료 |
+| --- | --- |
+| 질문과 가설 | [결정 기록](RESEARCH.md) · [프로토콜과 선행연구](docs/protocol.ko.md) |
+| 판매처 조사 | [현장 절차](docs/fieldwork.ko.md) · [분류 기준](docs/codebook.ko.md) · [입력 및 출력](docs/schema.md) |
+| 재현 | [실습 노트북](notebooks/01-cofollow.ipynb) · [가상 판매처](examples/synthetic/shops.tsv) · [합성 응답](examples/synthetic/observations.tsv) |
+| 분석 | [공동 팔로우](src/vintage_market_graph/analysis.py) · [판매처 속성](src/vintage_market_graph/position.py) · [인터랙티브 지도](src/vintage_market_graph/report.py) |
+| 관리 | [인용](CITATION.cff) · [이용 조건](LICENSING.md) · [기여](CONTRIBUTING.md) · [보호](SECURITY.md) · [에이전트](AGENTS.md) · [CLAUDE.md](CLAUDE.md) |
+
+[기계 판독용 색인](documents.tsv)
