@@ -9,7 +9,9 @@ import json
 import os
 import re
 import stat
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from itertools import combinations
 from pathlib import Path
 from secrets import token_hex
 
@@ -22,6 +24,9 @@ _MIB = 1024 * 1024
 _MAX_PART = 16 * _MIB
 _MAX_TOTAL = 128 * _MIB
 _MAX_CELLS = 2_000_000
+_MAX_SHOPS = 4096
+_MAX_RESPONDENTS = 500_000
+_MAX_OBSERVATIONS = 2_000_000
 _MAX_PAIR_ADDITIONS = 2_000_000
 _FIELDS = {"route", "source_id", "reviewed", "permitted", "as_of", "retain_until", "files"}
 
@@ -168,15 +173,8 @@ def _handles(document, shop):
         yield handle
 
 
-def load_panel(
-    root: Path, roster: list[str], *, as_of: str
-) -> tuple[dict, dict[str, dict[str, int | None]]]:
-    """Read a complete batch of available parts on each call, without writing files.
-
-    Every shop must have a preassigned study code. Missing parts and unlisted
-    accounts leave unknown cells. A new call assigns fresh random respondent
-    codes. Never join coded rows from separate calls or infer non-following.
-    """
+def _reviewed_links(root, roster, as_of, *, sparse):
+    """Validate one batch and deduplicate positive links before either output."""
     _require(
         isinstance(roster, list)
         and len(roster) >= 2
@@ -184,7 +182,10 @@ def load_panel(
         and len(set(roster)) == len(roster),
         "expected at least two distinct study shop codes",
     )
+    if sparse:
+        _require(len(roster) <= _MAX_SHOPS, "shop limit exceeded")
     seen = {}
+    observations = 0
     additions = 0
     remaining = _MAX_TOTAL
     try:
@@ -195,9 +196,20 @@ def load_panel(
             document, size = _read(root / name, min(_MAX_PART, remaining))
             remaining -= size
             for handle in _handles(document, shop):
-                observed = seen.setdefault(handle, set())
-                _require(len(seen) * len(roster) <= _MAX_CELLS, "matrix cell limit exceeded")
+                if handle not in seen:
+                    if sparse:
+                        _require(len(seen) < _MAX_RESPONDENTS, "respondent limit exceeded")
+                    else:
+                        _require(
+                            (len(seen) + 1) * len(roster) <= _MAX_CELLS,
+                            "matrix cell limit exceeded",
+                        )
+                    seen[handle] = set()
+                observed = seen[handle]
                 if shop not in observed:
+                    observations += 1
+                    if sparse:
+                        _require(observations <= _MAX_OBSERVATIONS, "observation limit exceeded")
                     additions += len(observed)
                     _require(additions <= _MAX_PAIR_ADDITIONS, "pair contribution limit exceeded")
                     observed.add(shop)
@@ -205,6 +217,19 @@ def load_panel(
     except OSError:
         raise ValueError("panel: cannot read local folder or JSON file") from None
     _require(bool(seen), "no positive observations")
+    return manifest, seen, observations
+
+
+def load_panel(
+    root: Path, roster: list[str], *, as_of: str
+) -> tuple[dict, dict[str, dict[str, int | None]]]:
+    """Read a complete batch of available parts on each call, without writing files.
+
+    Every shop must have a preassigned study code. Missing parts and unlisted
+    accounts leave unknown cells. A new call assigns fresh random respondent
+    codes. Never join coded rows from separate calls or infer non-following.
+    """
+    manifest, seen, _ = _reviewed_links(root, roster, as_of, sparse=False)
     rows = {}
     for observed in seen.values():
         key = "P" + token_hex(15).upper()
@@ -227,3 +252,26 @@ def load_panel(
         "common_snapshot": False,
     }
     return frame, dict(sorted(rows.items()))
+
+
+def count_panel(root: Path, roster: list[str], *, as_of: str) -> dict:
+    """Aggregate observed positives in a partial batch without a respondent matrix.
+
+    One normalized account contributes once per observed shop and once per
+    unordered pair it connects. The roster includes shops without a file.
+    Missing pairs are unknown. Results remain local pending disclosure review.
+    """
+    _, seen, observations = _reviewed_links(root, roster, as_of, sparse=True)
+    respondents = len(seen)
+    counts = Counter()
+    for shops in seen.values():
+        if len(shops) > 1:
+            counts.update(combinations(sorted(shops), 2))
+    del seen
+    return {
+        "route": "B",
+        "shops": len(roster),
+        "respondents": respondents,
+        "observations": observations,
+        "pairs": [{"a": a, "b": b, "shared": counts[a, b]} for a, b in sorted(counts)],
+    }

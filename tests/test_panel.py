@@ -234,3 +234,99 @@ class Panel(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "collision"),
         ):
             self.load()
+
+    def count(self):
+        return panel.count_panel(self.root, self.roster, as_of=self.day)
+
+    def test_sparse_counts_are_positive_only_unique_and_sorted(self):
+        # Repeated parts, same account with changed spelling and a three-shop overlap.
+        self.write(
+            "c.json",
+            [{"username": "Toy.3"}, {"username": "@TOY_FOLLOWER"}, {"username": "toy_follower"}],
+        )
+        self.manifest["files"].insert(0, {"shop_id": "S03", "file": "c.json"})
+        self.write("manifest.json", self.manifest)
+        self.roster = ["S04", "S03", "S02", "S01"]
+        out = io.StringIO()
+        with (
+            redirect_stdout(out),
+            redirect_stderr(out),
+            patch.object(panel, "token_hex", side_effect=AssertionError),
+        ):
+            report = self.count()
+        self.assertEqual(out.getvalue(), "")
+        self.assertEqual(
+            report,
+            {
+                "route": "B",
+                "shops": 4,
+                "respondents": 3,
+                "observations": 6,
+                "pairs": [
+                    {"a": "S01", "b": "S02", "shared": 1},
+                    {"a": "S01", "b": "S03", "shared": 1},
+                    {"a": "S02", "b": "S03", "shared": 2},
+                ],
+            },
+        )
+        self.assertEqual(self.count(), report)
+        self.assertNotIn("toy", json.dumps(report).lower())
+
+    def test_sparse_disjoint_lists_do_not_emit_zeroes(self):
+        self.write("b.json", [{"username": "demo_unique"}])
+        self.assertEqual(
+            self.count(),
+            {"route": "B", "shops": 3, "respondents": 3, "observations": 3, "pairs": []},
+        )
+
+    def test_sparse_beyond_dense_capacity_and_roster_limit(self):
+        self.roster = [f"S{i:02}" for i in range(1, 4097)]
+        self.write(
+            "b.json",
+            [{"username": f"demo{i}"} for i in range(500)] + [{"username": "@Toy_follower"}],
+        )
+        with self.assertRaisesRegex(ValueError, "matrix cell"):
+            self.load()
+        report = self.count()
+        self.assertGreater(report["respondents"] * report["shops"], 2_000_000)
+        self.assertEqual(
+            (report["respondents"], report["shops"], report["observations"]), (502, 4096, 503)
+        )
+        self.assertEqual(report["pairs"], [{"a": "S01", "b": "S02", "shared": 1}])
+        self.roster.append("S4097")
+        with self.assertRaisesRegex(ValueError, "shop limit"):
+            self.count()
+
+    def test_sparse_exact_caps_pass_and_excess_fails(self):
+        for key, bound in [
+            ("_MAX_RESPONDENTS", 3),
+            ("_MAX_OBSERVATIONS", 4),
+            ("_MAX_PAIR_ADDITIONS", 1),
+            (
+                "_MAX_PART",
+                max((self.root / entry["file"]).stat().st_size for entry in self.manifest["files"]),
+            ),
+            (
+                "_MAX_TOTAL",
+                sum((self.root / entry["file"]).stat().st_size for entry in self.manifest["files"]),
+            ),
+        ]:
+            with self.subTest(key=key), patch.object(panel, key, bound):
+                self.assertEqual(self.count()["observations"], 4)
+            with (
+                self.subTest(key=key),
+                patch.object(panel, key, bound - 1),
+                self.assertRaisesRegex(ValueError, "limit exceeded"),
+            ):
+                self.count()
+
+    def test_sparse_uses_same_source_and_path_validation(self):
+        for change in [
+            {"route": "D"},
+            {"permitted": False},
+            {"retain_until": "2000-01-02"},
+            {"files": [{"shop_id": "S02", "file": "../outside.json"}]},
+        ]:
+            self.write("manifest.json", {**self.manifest, **change})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.count()

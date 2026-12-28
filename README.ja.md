@@ -16,6 +16,8 @@ uv run --locked vmg study-demo
 
 `examples/synthetic/results/active-D/study.html`
 
+`uv run --locked vmg count-panel --demo` で仮想の700店舗と10万アカウントを使った集計を検算する。部分名簿では両店で確認できたアカウント数だけを数え、クラスタリング、比率、順位の算出は保留する。
+
 ## 架空データで試す
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)
