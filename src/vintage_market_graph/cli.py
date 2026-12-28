@@ -80,8 +80,30 @@ def main():
         action="store_true",
         help="Append a single reviewed bundle as partial positive observations to an A-only study",
     )
+    counts = cmd.add_parser(
+        "count-panel", help="Aggregate observed positive pairs only, with no dense matrix"
+    )
+    counts.add_argument(
+        "--demo",
+        action="store_true",
+        help="Check a large invented panel instead of using local files",
+    )
     args = parser.parse_args()
     try:
+        if args.cmd == "count-panel":
+            from .panel_counts import demo_counts, local_counts
+
+            if args.demo:
+                result, name = demo_counts(), None
+            else:
+                result, name = local_counts()
+            print(
+                f"synthetic={args.demo} route=B shops={result['shops']} respondents={result['respondents']} "
+                f"observations={result['observations']} positive_pairs={len(result['pairs'])}"
+            )
+            if name:
+                print(Path("private/study") / name)
+            return
         if args.cmd in {"study-demo", "study"}:
             from .scenarios import example
             from .study import load_file, output

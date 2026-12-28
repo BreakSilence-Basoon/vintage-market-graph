@@ -16,6 +16,8 @@ uv run --locked vmg study-demo
 
 `examples/synthetic/results/active-D/study.html`
 
+Run `uv run --locked vmg count-panel --demo` to check 700 simulated shops and 100,000 accounts. With partial lists, only observed joint counts are available. Clusters, rates and rankings are withheld.
+
 ## Run the synthetic example
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)

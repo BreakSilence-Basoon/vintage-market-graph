@@ -16,6 +16,8 @@ uv run --locked vmg study-demo
 
 `examples/synthetic/results/active-D/study.html`
 
+O comando `uv run --locked vmg count-panel --demo` verifica a contagem para 700 lojas e 100 mil contas simuladas. Com listas parciais, contam-se apenas as contas observadas em ambas as lojas. Não se calculam agrupamentos, taxas ou classificações.
+
 ## Executar o exemplo sintético
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)
