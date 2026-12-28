@@ -12,6 +12,11 @@
 !examples/synthetic/*.tsv
 *.jsonl
 *.zip
+# Research source files remain local. Cite the work in references.bib.
+*.pdf
+*.PDF
+*.pptx
+*.PPTX
 *.log
 .env*
 .venv/

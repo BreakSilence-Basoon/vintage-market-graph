@@ -2,7 +2,11 @@
 
 [한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
-We study how vintage apparel shops serving South Korea compare in retail format, merchandise and shared Instagram audiences.
+This research protocol helps anyone running or planning a vintage apparel brand in South Korea assess its market position and identify shops to learn from. It compares styles, sales channels and prices within product categories. A separate analysis counts Instagram accounts observed following both shops in a pair.
+
+New brands can use their intended product range, channels and prices. With partial follower lists, report the number of shared accounts observed and the extent of coverage. Leave overlap rates and rankings unset.
+
+[Readiness checklist (KO)](docs/readiness.ko.md) · [Measurement (KO)](docs/measurement.ko.md) · [Graph methods (KO)](docs/graph-methods.ko.md) · [Literature review (KO)](docs/evidence.ko.md) · [References (BibTeX)](references.bib)
 
 ## Run the synthetic example
 
@@ -17,6 +21,6 @@ uv run --locked vmg demo
 
 Open the generated HTML locally. The initial graph compares eight fictional shops using twelve invented responses. A missing response stays unknown. Retail similarity can be computed without audience records.
 
-The Korean protocol describes the sampling plan and measurement limits. The example provides no estimate of market coverage or commercial success.
+The demo’s illustrative similarity score includes whether people appear in product photos. Protocol v1.0 evaluates that choice separately from retail similarity. The demo rankings provide no estimates of market coverage or sales.
 
 [Protocol (KO)](docs/protocol.ko.md) · [Data format (KO)](docs/schema.md) · [Notebook (KO)](notebooks/01-cofollow.ipynb) · [Contribute](CONTRIBUTING.md) · [INDEX](INDEX.md) · [CITATION.cff](CITATION.cff) · [LICENSE](LICENSING.md)
