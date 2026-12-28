@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vintage-market-graph"
+version = "0.1.0"
+description = "Auditable audience overlap and shop comparisons for Korea's vintage clothing market"
+authors = [{name = "Vintage Market Graph contributors"}]
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.15"
+dependencies = ["duckdb>=1.4.4,<2"]
+
+[project.scripts]
+vmg = "vintage_market_graph.cli:main"
+
+[dependency-groups]
+dev = ["ruff>=0.14,<1", "pyyaml>=6.0.3,<7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vintage_market_graph"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/vintage_market_graph", "examples/synthetic", "pyproject.toml", "README.md", "LICENSE", "LICENSING.md", "CITATION.cff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

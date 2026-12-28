@@ -1,0 +1,9 @@
+shop_id	name	channel	genres	price_band	person_free
+S01	가상점 A	online	kitsch|street	low	yes
+S02	가상점 B	online	kitsch|gyaru	low	yes
+S03	가상점 C	both	street|sports	mid	yes
+S04	가상점 D	offline	heritage|workwear	high	no
+S05	가상점 E	both	heritage|sports	mid	no
+S06	가상점 F	online	street|sports	low	unknown
+S07	가상점 G	unknown	gyaru	unknown	yes
+S08	가상점 H	offline	workwear	high	yes
