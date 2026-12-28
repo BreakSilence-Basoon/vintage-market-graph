@@ -8,6 +8,14 @@ Uma marca nova pode usar o mix de produtos, os canais e os preços planejados. S
 
 [Verificações iniciais (KO)](docs/readiness.ko.md) · [Medição (KO)](docs/measurement.ko.md) · [Análise de grafos (KO)](docs/graph-methods.ko.md) · [Estudos anteriores (KO)](docs/evidence.ko.md) · [Referências (BibTeX)](references.bib)
 
+O [estudo completo (em coreano)](docs/analysis-run.ko.md) reproduz a análise dos produtos e das publicações de 15 lojas fictícias. Compara o posicionamento, o público em comum e a estabilidade dos grupos para selecionar referências. Os resultados descrevem apenas o exemplo.
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
+
 ## Executar o exemplo sintético
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)

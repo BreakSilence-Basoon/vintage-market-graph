@@ -65,8 +65,67 @@ def main():
     done = cmd.add_parser("done", help="Record a completed discovery search")
     done.add_argument("task")
     done.add_argument("--note", required=True)
+    study_demo = cmd.add_parser(
+        "study-demo", help="Reproduce the positioning study on generated inputs"
+    )
+    study_demo.add_argument("--route", choices=list("ABCD"), default="D")
+    study_demo.add_argument(
+        "--planned", action="store_true", help="Use a proposed shop with no following"
+    )
+    local_study = cmd.add_parser(
+        "study", help="Run the protocol on reviewed private/study/input.json"
+    )
+    local_study.add_argument(
+        "--panel",
+        action="store_true",
+        help="Append a single reviewed bundle as partial positive observations to an A-only study",
+    )
     args = parser.parse_args()
     try:
+        if args.cmd in {"study-demo", "study"}:
+            from .scenarios import example
+            from .study import load_file, output
+
+            synthetic = args.cmd == "study-demo"
+            if synthetic:
+                data = example(args.route, planned=args.planned)
+                base = Path("examples/synthetic/results") / (
+                    ("planned-" if args.planned else "active-") + args.route
+                )
+            else:
+                data = load_file("private/study/input.json")
+                if args.panel:
+                    from .panel import load_panel
+
+                    if (
+                        data.get("synthetic") is not False
+                        or data["frame"]["route"] != "A"
+                        or data.get("observations")
+                    ):
+                        raise ValueError(
+                            "require an A-only real study before linking a positive bundle"
+                        )
+                    roster = [shop["shop_id"] for shop in data["shops"] if not shop.get("planned")]
+                    data["frame"], data["observations"] = load_panel(
+                        Path("private/study/panel"), roster, as_of=data["as_of"]
+                    )
+                base = (
+                    Path("private/study/results") / data["frame"]["route"]
+                    if data["frame"]["route"] in ("A", "B", "C", "D")
+                    else None
+                )
+                if base is None:
+                    raise ValueError("unknown frame")
+            result = output(data, base, synthetic=synthetic)
+            if synthetic:
+                (base / "input.json").write_text(
+                    json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
+            print(
+                f"route={result['route']} shops={len(result['shops'])} pairs={len(result['pairs'])} cluster={result['cluster']['status']}"
+            )
+            print(base / "study.html")
+            return
         if args.cmd in {"demo", "analyze"}:
             if args.min_shared < 1:
                 raise ValueError("min-shared must be positive")
@@ -94,5 +153,5 @@ def main():
             print(f"candidates={n} searches={finished}/{total}")
             for code, q in pending(con):
                 print(f"{code}  {q}")
-    except (ValueError, OSError, csv.Error, duckdb.Error) as e:
+    except (ValueError, OSError, KeyError, TypeError, csv.Error, duckdb.Error) as e:
         parser.error(str(e))

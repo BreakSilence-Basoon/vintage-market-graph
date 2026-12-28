@@ -10,6 +10,14 @@
 
 [시작 점검표](docs/readiness.ko.md) · [측정 규칙](docs/measurement.ko.md) · [그래프 분석](docs/graph-methods.ko.md) · [선행연구](docs/evidence.ko.md) · [참고문헌 BibTeX](references.bib)
 
+[통합 분석](docs/analysis-run.ko.md)은 가상 판매처 15곳의 상품과 게시물에서 시작해 운영 비교, 공동 팔로우, 군집 안정성, 참고 사례 선정을 한 번에 재현한다. 아래 명령의 결과는 실제 시장에 대한 추정이 아니다.
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
+
 ## 합성 자료로 시작하기
 
 데모의 유사도 점수와 순위는 계산 예시다. 데모는 사진 속 인물 유무를 점수에 반영한다. [연구계획 v1.0](docs/protocol.ko.md)에서는 이 항목을 운영 유사도와 분리해 연출 방식을 비교할 때 쓴다.

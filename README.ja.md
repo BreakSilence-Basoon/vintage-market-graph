@@ -8,6 +8,14 @@
 
 [開始前の確認事項 (KO)](docs/readiness.ko.md) · [測定基準 (KO)](docs/measurement.ko.md) · [グラフ分析 (KO)](docs/graph-methods.ko.md) · [先行研究 (KO)](docs/evidence.ko.md) · [参考文献 (BibTeX)](references.bib)
 
+[統合分析の手順（韓国語）](docs/analysis-run.ko.md)では、架空の15店舗の商品と投稿をもとに、市場での位置づけ、共通フォロワー、クラスタの安定性、参考事例の選定を検証する。結果は実際の市場を推定したものではない。
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
+
 ## 架空データで試す
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)

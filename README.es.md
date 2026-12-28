@@ -8,6 +8,14 @@ Una marca nueva puede usar el surtido, los canales y los precios previstos. Si l
 
 [Comprobaciones previas (KO)](docs/readiness.ko.md) · [Medición (KO)](docs/measurement.ko.md) · [Análisis de grafos (KO)](docs/graph-methods.ko.md) · [Estudios previos (KO)](docs/evidence.ko.md) · [Referencias (BibTeX)](references.bib)
 
+El [estudio completo (en coreano)](docs/analysis-run.ko.md) mide productos y publicaciones de 15 tiendas ficticias y compara el posicionamiento, las audiencias compartidas y la estabilidad de los grupos para seleccionar casos de referencia. Los resultados solo describen el ejemplo.
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
+
 ## Ejecutar el ejemplo sintético
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)

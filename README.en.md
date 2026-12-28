@@ -8,6 +8,14 @@ New brands can use their intended product range, channels and prices. With parti
 
 [Readiness checklist (KO)](docs/readiness.ko.md) · [Measurement (KO)](docs/measurement.ko.md) · [Graph methods (KO)](docs/graph-methods.ko.md) · [Literature review (KO)](docs/evidence.ko.md) · [References (BibTeX)](references.bib)
 
+[Full study (KO)](docs/analysis-run.ko.md) reproduces product and post measurement, positioning, co-following, cluster stability and case selection for 15 fictional shops. The example provides no market estimates.
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
+
 ## Run the synthetic example
 
 Python 3.11–3.14 · [uv](https://docs.astral.sh/uv/)

@@ -10,7 +10,10 @@ authors = [{name = "Vintage Market Graph contributors"}]
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11,<3.15"
-dependencies = ["duckdb>=1.4.4,<2"]
+dependencies = [
+    "duckdb>=1.4.4,<2",
+    "numpy>=2.2,<3",
+]
 
 [project.scripts]
 vmg = "vintage_market_graph.cli:main"
