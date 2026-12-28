@@ -2,7 +2,19 @@
 
 [한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
-Estudamos as lojas de roupas vintage que atuam na Coreia do Sul. Comparamos os canais de venda e o mix de produtos com a sobreposição de públicos no Instagram.
+Este protocolo de pesquisa ajuda quem administra ou planeja lançar uma marca de roupas vintage na Coreia do Sul a avaliar seu posicionamento no mercado e escolher lojas de referência. Compara estilos, canais de venda e preços de peças da mesma categoria. Em uma análise separada, examina quantas contas do Instagram seguem as duas lojas de cada par.
+
+Uma marca nova pode usar o mix de produtos, os canais e os preços planejados. Se as listas de seguidores forem parciais, informe apenas o número de contas em comum que foi possível confirmar e o alcance da observação. Não calcule percentuais nem monte rankings de sobreposição de seguidores nesse caso.
+
+[Verificações iniciais (KO)](docs/readiness.ko.md) · [Medição (KO)](docs/measurement.ko.md) · [Análise de grafos (KO)](docs/graph-methods.ko.md) · [Estudos anteriores (KO)](docs/evidence.ko.md) · [Referências (BibTeX)](references.bib)
+
+O [estudo completo (em coreano)](docs/analysis-run.ko.md) reproduz a análise dos produtos e das publicações de 15 lojas fictícias. Compara o posicionamento, o público em comum e a estabilidade dos grupos para selecionar referências. Os resultados descrevem apenas o exemplo.
+
+```sh
+uv run --locked vmg study-demo
+```
+
+`examples/synthetic/results/active-D/study.html`
 
 ## Executar o exemplo sintético
 
@@ -17,6 +29,6 @@ uv run --locked vmg demo
 
 Abra o HTML gerado no navegador. O exemplo usa oito lojas fictícias e doze respostas simuladas. Dados ausentes permanecem desconhecidos. É possível comparar as características das lojas sem dados de seguidores.
 
-O protocolo em coreano descreve a amostragem e seus limites. O exemplo não permite estimar a cobertura de mercado nem o desempenho comercial.
+As pontuações e classificações do exemplo são ilustrativas. O cálculo de similaridade do exemplo leva em conta a presença de pessoas nas fotos dos produtos. O protocolo v1.0 avalia esse aspecto separadamente. O exemplo não permite estimar a cobertura do mercado nem as vendas.
 
 [Protocolo (KO)](docs/protocol.ko.md) · [Formato (KO)](docs/schema.md) · [Caderno (KO)](notebooks/01-cofollow.ipynb) · [Contribuir](CONTRIBUTING.md) · [INDEX](INDEX.md) · [CITATION.cff](CITATION.cff) · [LICENSE](LICENSING.md)
