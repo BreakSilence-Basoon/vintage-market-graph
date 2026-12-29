@@ -4,7 +4,11 @@
 
 This research protocol helps anyone running or planning a vintage apparel brand in South Korea assess its market position and identify shops to learn from. It compares styles, sales channels and prices within product categories. A separate analysis counts Instagram accounts observed following both shops in a pair.
 
-**The contribution is a comparison method that other brands can repeat.** Record the viewing account separately from the reference brand. In each round, read each list once, as far as the interface allows. Shops found under these conditions are candidates for a content review. Market-wide claims require separate checks of the sampling frame and coverage.
+**Other brands can repeat the procedure to identify shops for content review.** Record the viewing account separately from the reference brand. Market-wide claims require separate checks of the sampling frame and coverage.
+
+We set the [observation limits in protocol v1.2 (KO)](docs/depth.ko.md) after reviewing preliminary records. For the 832 candidate shops, read each list once and count distinct accounts in order of first confirmation, up to 450 followers and 50 accounts the shop follows. For a stratified sample of 42 shops selected in advance from those yet to be visited, continue to a total of up to 1,000 followers in the same visit. This lets us check how the shortlist changes with observation depth.
+
+If a list ends earlier, record the actual count and the reason for stopping. Reaching a limit does not establish completeness. Distinguish recording order from screen order. Preserve the original records and analyze observations beyond the common limits separately.
 
 New brands can use their intended product range, channels and prices. With partial follower lists, report the number of shared accounts observed and the extent of coverage. Leave overlap rates and rankings unset.
 
@@ -31,6 +35,6 @@ uv run --locked vmg demo
 
 Open the generated HTML locally. The initial graph compares eight fictional shops using twelve invented responses. A missing response stays unknown. Retail similarity can be computed without audience records.
 
-The demo’s illustrative similarity score includes whether people appear in product photos. Protocol v1.1 evaluates that choice separately from retail similarity. The demo rankings provide no estimates of market coverage or sales.
+The demo’s illustrative similarity score includes whether people appear in product photos. Protocol v1.2 evaluates that choice separately from retail similarity. The demo rankings provide no estimates of market coverage or sales.
 
 [Protocol (KO)](docs/protocol.ko.md) · [Data format (KO)](docs/schema.md) · [Notebook (KO)](notebooks/01-cofollow.ipynb) · [Contribute](CONTRIBUTING.md) · [INDEX](INDEX.md) · [CITATION.cff](CITATION.cff) · [LICENSE](LICENSING.md)
