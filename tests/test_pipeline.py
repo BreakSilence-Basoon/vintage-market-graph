@@ -56,6 +56,32 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(ValueError):
             read_shops(self.f)
 
+    def test_unverified_tsv_withholds_similarity_even_when_rows_look_complete(self):
+        shops = Path("examples/synthetic/shops.tsv").read_text(encoding="utf-8").splitlines()
+        (self.base / "shops.tsv").write_text("\n".join(shops[:3]) + "\n", encoding="utf-8")
+        for rows in ["P1\t1\t1\nP2\t1\t?\nP3\t?\t1", "P1\t1\t1\nP2\t1\t0", "P1\t1\t1"]:
+            with self.subTest(rows=rows):
+                (self.base / "observations.tsv").write_text(
+                    "person_id\tS01\tS02\n" + rows + "\n", encoding="utf-8"
+                )
+                calculate(self.base, "S01", 1, synthetic=False)
+                data = json.loads((self.base / "results/summary.json").read_text(encoding="utf-8"))
+                self.assertEqual(data["pair_scope"], "observed_counts_only")
+                (pair,) = data["pairs"]
+                self.assertEqual((pair["a"], pair["b"], pair["shared"]), ("S01", "S02", 1))
+                self.assertTrue(pair["qualifies"])
+                for field in (
+                    "jaccard",
+                    "cosine",
+                    "expected",
+                    "lift",
+                    "adjusted",
+                    "union",
+                    "n_a",
+                    "n_b",
+                ):
+                    self.assertIsNone(pair[field])
+
     def test_demo_and_shop_only(self):
         for name in ["shops.tsv", "observations.tsv"]:
             (self.base / name).write_bytes((Path("examples/synthetic") / name).read_bytes())

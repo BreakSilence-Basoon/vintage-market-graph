@@ -25,11 +25,15 @@
 
 [예제](../examples/synthetic/observations.tsv)처럼 `private/analysis/observations.tsv`의 첫 열은 person_id, 나머지 열은 판매처 파일 순서와 동일한 코드다. 1은 확인된 팔로우, 0은 확인된 비팔로우, ?는 미확인이다. 허용된 자료가 없으면 파일을 생략한다. 계획상의 숍은 특성 비교에만 포함하고 관계 자료의 열에서 제외한다. 특성 비교용과 관계 분석용 입력은 별도 사본을 사용한다. 실측 행과 합성 행을 섞지 않는다.
 
+[관측량을 제한한 자료](depth.ko.md)는 경로 B로 관리한다. 명단 밖의 관계는 `?`로 둔다. 같은 숍의 팔로잉은 방향이 반대이므로 팔로워 열에 합치지 않는다. 행렬에는 최초 확인 순서와 종료 이유가 없으므로 [원장](measurement.ko.md)에서 공통 구간을 구분한 뒤 분석용 사본을 만든다. 검증군의 연장분과 전환 전 초과분은 각각 별도 보존한다.
+
 ```sh
 uv run --locked vmg analyze --target K001 --min-shared 2
 ```
 
 K001은 기준 판매처 예시다. 실행하면 같은 입력 폴더의 results 아래 최신 결과를 교체한다. `summary.json`에는 입력 체크섬, 비교 기준, 누락 칸 수, 순위, 판매처 쌍별 수치를 기록한다. `graph.html`은 외부 통신 없이 실행한다. 운영 유사도는 0~1이고 coverage는 두 숍에서 모두 관측한 특성의 배점 비율이다. 순위가 동률이면 입력 순서를 유지한다.
+
+일반 입력 `vmg analyze`의 `pair_scope`는 `observed_counts_only`다. 행렬만으로는 모집 범위와 미확인 관계의 발생 과정을 검증할 수 없다. 따라서 모든 칸이 채워져 있어도 a, b, comparable, shared, qualifies만 남기고 나머지 쌍별 필드는 null로 둔다. ranking은 운영 특성만 비교한다. 합성 자료로 수식을 점검하는 `vmg demo`는 `synthetic`으로 표시한다. 근거를 검토한 자료는 [통합 분석](analysis-run.ko.md)을 이용한다.
 
 | 쌍별 항목 | 해석 |
 | --- | --- |

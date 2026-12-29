@@ -24,6 +24,16 @@ def calculate(folder: Path, target: str, threshold: int, *, synthetic: bool) -> 
     observations = read_matrix(matrix_file, ids) if matrix_file.exists() else {}
     ranking = rank(shops, target)
     pairs = analyze(observations, ids, min_shared=threshold) if observations else []
+    # A bare TSV cannot establish how the comparison population was selected.
+    # Keep the raw formula checks in the demo and route reviewed studies via vmg study.
+    counts = {"a", "b", "shared", "comparable", "qualifies"}
+    reported_pairs = (
+        pairs
+        if synthetic
+        else [
+            {key: value if key in counts else None for key, value in pair.items()} for pair in pairs
+        ]
+    )
     sources = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in [shops_file, matrix_file]
@@ -38,7 +48,8 @@ def calculate(folder: Path, target: str, threshold: int, *, synthetic: bool) -> 
         "unknown": sum(x is None for row in observations.values() for x in row.values()),
         "minimum_shared": threshold,
         "ranking": ranking,
-        "pairs": pairs,
+        "pair_scope": "synthetic" if synthetic else "observed_counts_only",
+        "pairs": reported_pairs,
     }
     out_dir = folder / "results"
     out_dir.mkdir(exist_ok=True)
@@ -56,7 +67,8 @@ def main():
     demo = cmd.add_parser("demo", help="Run the supplied synthetic example")
     demo.add_argument("--target", default="S01")
     local = cmd.add_parser(
-        "analyze", help="Read private/analysis/shops.tsv and optional observations.tsv"
+        "analyze",
+        help="Compare shop attributes and report shared counts only from private/analysis/",
     )
     local.add_argument("--target", required=True)
     for p in [demo, local]:
