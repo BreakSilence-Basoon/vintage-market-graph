@@ -1,6 +1,6 @@
 # 문헌에서 연구 결정까지
 
-[연구계획 v1.0](protocol.ko.md) · [전체 참고문헌 68편 · BibTeX](../references.bib) · [도표와 수식](graph-methods.ko.md)
+[연구계획 v1.1](protocol.ko.md) · [전체 참고문헌 68편 · BibTeX](../references.bib) · [도표와 수식](graph-methods.ko.md)
 
 ## 검토 범위
 

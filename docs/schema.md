@@ -31,6 +31,8 @@ uv run --locked vmg analyze --target K001 --min-shared 2
 
 K001은 기준 판매처 예시다. 실행하면 같은 입력 폴더의 results 아래 최신 결과를 교체한다. `summary.json`에는 입력 체크섬, 비교 기준, 누락 칸 수, 순위, 판매처 쌍별 수치를 기록한다. `graph.html`은 외부 통신 없이 실행한다. 운영 유사도는 0~1이고 coverage는 두 숍에서 모두 관측한 특성의 배점 비율이다. 순위가 동률이면 입력 순서를 유지한다.
 
+일반 입력 `vmg analyze`의 `pair_scope`는 `observed_counts_only`다. 행렬만으로는 모집 범위와 미확인 관계의 발생 과정을 검증할 수 없다. 따라서 모든 칸이 채워져 있어도 a, b, comparable, shared, qualifies만 남기고 나머지 쌍별 필드는 null로 둔다. ranking은 운영 특성만 비교한다. 합성 자료로 수식을 점검하는 `vmg demo`는 `synthetic`으로 표시한다. 근거를 검토한 자료는 [통합 분석](analysis-run.ko.md)을 이용한다.
+
 | 쌍별 항목 | 해석 |
 | --- | --- |
 | a, b, comparable | 판매처 코드 두 개와 둘 다 판정 가능한 행 수 |

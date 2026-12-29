@@ -4,6 +4,8 @@
 
 Este protocolo de pesquisa ajuda quem administra ou planeja lançar uma marca de roupas vintage na Coreia do Sul a avaliar seu posicionamento no mercado e escolher lojas de referência. Compara estilos, canais de venda e preços de peças da mesma categoria. Em uma análise separada, examina quantas contas do Instagram seguem as duas lojas de cada par.
 
+**O estudo propõe um método de comparação que outras marcas podem repetir.** A conta usada para consultar as listas e a marca de referência são registradas separadamente. Em cada rodada, percorre-se cada lista uma única vez, até o último item disponível na tela. As lojas identificadas nessas condições são candidatas à análise de conteúdo. Para tirar conclusões sobre todo o mercado, é preciso verificar separadamente a base de amostragem e a cobertura.
+
 Uma marca nova pode usar o mix de produtos, os canais e os preços planejados. Se as listas de seguidores forem parciais, informe apenas o número de contas em comum que foi possível confirmar e o alcance da observação. Não calcule percentuais nem monte rankings de sobreposição de seguidores nesse caso.
 
 [Verificações iniciais (KO)](docs/readiness.ko.md) · [Medição (KO)](docs/measurement.ko.md) · [Análise de grafos (KO)](docs/graph-methods.ko.md) · [Estudos anteriores (KO)](docs/evidence.ko.md) · [Referências (BibTeX)](references.bib)
@@ -29,6 +31,6 @@ uv run --locked vmg demo
 
 Abra o HTML gerado no navegador. O exemplo usa oito lojas fictícias e doze respostas simuladas. Dados ausentes permanecem desconhecidos. É possível comparar as características das lojas sem dados de seguidores.
 
-As pontuações e classificações do exemplo são ilustrativas. O cálculo de similaridade do exemplo leva em conta a presença de pessoas nas fotos dos produtos. O protocolo v1.0 avalia esse aspecto separadamente. O exemplo não permite estimar a cobertura do mercado nem as vendas.
+As pontuações e classificações do exemplo são ilustrativas. O cálculo de similaridade do exemplo leva em conta a presença de pessoas nas fotos dos produtos. O protocolo v1.1 avalia esse aspecto separadamente. O exemplo não permite estimar a cobertura do mercado nem as vendas.
 
 [Protocolo (KO)](docs/protocol.ko.md) · [Formato (KO)](docs/schema.md) · [Caderno (KO)](notebooks/01-cofollow.ipynb) · [Contribuir](CONTRIBUTING.md) · [INDEX](INDEX.md) · [CITATION.cff](CITATION.cff) · [LICENSE](LICENSING.md)

@@ -4,7 +4,7 @@
 
 | 단계 | 문서와 실행 자료 |
 | --- | --- |
-| 질문과 가설 | [결정 기록](RESEARCH.md) · [프로토콜과 선행연구](docs/protocol.ko.md) |
+| 질문과 가설 | [결정 기록](RESEARCH.md) · [연구계획 v1.1과 단일 관측 절차](docs/protocol.ko.md) · [관측 범위와 예외](docs/measurement.ko.md) |
 | 연구 근거 | [문헌과 결정](docs/evidence.ko.md) · [인용 서지 68편](references.bib) · [그래프 분석](docs/graph-methods.ko.md) |
 | 조사 준비 | [시작 판정](docs/readiness.ko.md) · [측정과 신뢰도](docs/measurement.ko.md) |
 | 판매처 조사 | [현장 절차](docs/fieldwork.ko.md) · [분류 기준](docs/codebook.ko.md) · [입력 및 출력](docs/schema.md) |
